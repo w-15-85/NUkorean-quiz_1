@@ -1,0 +1,1997 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서울대 한국어 1A - 한글 배우기</title>
+
+<style>
+:root{
+  --primary:#2563eb;
+  --primary-dark:#1e40af;
+  --light:#eff6ff;
+  --background:#f1f5f9;
+  --white:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#dbe3ed;
+  --success:#15803d;
+  --danger:#dc2626;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+  background:var(--background);
+  color:var(--text);
+  line-height:1.65;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:not-allowed}
+.container{
+  max-width:880px;
+  margin:auto;
+  padding:18px;
+}
+.header{
+  background:linear-gradient(135deg,#1e40af,#3b82f6);
+  color:white;
+  padding:28px 18px;
+  border-radius:20px;
+  text-align:center;
+  margin-bottom:18px;
+}
+.header h1{font-size:clamp(23px,5vw,34px);margin:8px 0}
+.header p{margin:3px 0;color:#dbeafe}
+.home{
+  display:inline-block;
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  border:1px solid #ffffff80;
+  padding:5px 14px;
+  border-radius:20px;
+}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:16px;
+  box-shadow:0 3px 10px #00000006;
+}
+.language-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+select,input{
+  padding:11px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:9px;
+  color:var(--text);
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+.step{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 4px;
+  background:#fff;
+  text-align:center;
+  font-size:13px;
+}
+.step.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:white;
+}
+.step.done{
+  background:#dcfce7;
+  border-color:#86efac;
+  color:var(--success);
+}
+.substeps{
+  display:flex;
+  gap:8px;
+  margin:12px 0;
+}
+.substep{
+  flex:1;
+  text-align:center;
+  font-size:12px;
+  background:#e2e8f0;
+  padding:8px 4px;
+  border-radius:8px;
+}
+.substep.active{
+  background:#dbeafe;
+  color:var(--primary-dark);
+  font-weight:bold;
+}
+.substep.done{
+  background:#dcfce7;
+  color:var(--success);
+}
+.progress-track{
+  height:12px;
+  background:#e2e8f0;
+  border-radius:30px;
+  overflow:hidden;
+  margin:8px 0;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#60a5fa,#2563eb);
+  border-radius:30px;
+  transition:width .3s;
+}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  color:var(--muted);
+}
+.instruction{
+  background:var(--light);
+  border-left:4px solid var(--primary);
+  padding:15px;
+  margin:16px 0;
+  border-radius:8px;
+}
+.translation{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:5px;
+  overflow-wrap:anywhere;
+}
+.section-title{
+  margin:0;
+  font-size:23px;
+  color:var(--primary-dark);
+}
+.question{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin:16px 0;
+  background:#fff;
+}
+.question-number{
+  font-size:13px;
+  color:var(--primary);
+  font-weight:bold;
+}
+.question-prompt{
+  margin:10px 0;
+  font-weight:bold;
+}
+.character{
+  font-size:64px;
+  font-weight:bold;
+  text-align:center;
+  padding:20px 5px;
+  background:var(--light);
+  border-radius:12px;
+  margin:12px 0;
+  letter-spacing:3px;
+  overflow-wrap:anywhere;
+}
+.character.combination{
+  font-size:clamp(25px,7vw,46px);
+  letter-spacing:0;
+}
+.picture{
+  font-size:90px;
+  text-align:center;
+  padding:15px;
+  background:#f8fafc;
+  border-radius:12px;
+  margin:12px 0;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+.option{
+  min-height:64px;
+  padding:12px 6px;
+  background:#fff;
+  border:2px solid var(--border);
+  border-radius:10px;
+  font-size:26px;
+  font-weight:bold;
+  color:var(--text);
+}
+.option:hover{border-color:#93c5fd;background:#f8fafc}
+.option.selected{
+  border-color:var(--primary);
+  color:var(--primary-dark);
+  background:#dbeafe;
+}
+.option.correct{
+  border-color:#22c55e;
+  background:#dcfce7;
+  color:var(--success);
+}
+.option.wrong{
+  border-color:#ef4444;
+  background:#fee2e2;
+  color:var(--danger);
+}
+.decompose{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.decompose label{
+  display:block;
+  text-align:center;
+  font-weight:bold;
+  font-size:14px;
+}
+.decompose select{
+  width:100%;
+  font-size:24px;
+  text-align:center;
+  margin-top:5px;
+}
+.audio-box{
+  background:#eff6ff;
+  padding:20px 10px;
+  text-align:center;
+  border-radius:12px;
+  margin:14px 0;
+}
+.audio-button{
+  background:white;
+  border:1px solid #93c5fd;
+  border-radius:30px;
+  color:var(--primary-dark);
+  padding:12px 18px;
+  margin:4px;
+  font-weight:bold;
+}
+.audio-button:hover{background:#dbeafe}
+.answer-input{
+  display:block;
+  width:100%;
+  font-size:30px;
+  text-align:center;
+  padding:14px;
+  margin:12px 0;
+  border:2px solid var(--border);
+}
+.answer-input:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+.keyboard{
+  background:#f1f5f9;
+  padding:12px;
+  border-radius:12px;
+  margin-top:12px;
+}
+.keyboard-title{
+  font-size:13px;
+  font-weight:bold;
+  color:var(--muted);
+  margin:8px 0;
+}
+.key-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.key{
+  min-width:38px;
+  padding:8px;
+  background:white;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font-size:20px;
+  font-weight:bold;
+  color:var(--text);
+}
+.key.active{
+  background:#dbeafe;
+  border-color:var(--primary);
+}
+.key:hover{background:#e0eaff}
+.compose-preview{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:12px 0;
+}
+.compose-cell{
+  min-width:55px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  padding:8px;
+  font-size:25px;
+  font-weight:bold;
+}
+.compose-cell small{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:normal;
+}
+.keyboard-actions,.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin-top:16px;
+}
+.btn{
+  border:none;
+  border-radius:10px;
+  padding:12px 22px;
+  font-weight:bold;
+  color:white;
+  background:var(--primary);
+}
+.btn:hover{background:var(--primary-dark)}
+.btn-secondary{background:#64748b}
+.btn-secondary:hover{background:#475569}
+.btn-success{background:#15803d}
+.btn-success:hover{background:#166534}
+.btn-danger{
+  background:white;
+  border:1px solid #fecaca;
+  color:var(--danger);
+}
+.btn-danger:hover{background:#fee2e2}
+.feedback{
+  margin-top:12px;
+  padding:12px;
+  border-radius:8px;
+  font-size:15px;
+}
+.feedback.correct{
+  background:#dcfce7;
+  color:var(--success);
+}
+.feedback.wrong{
+  background:#fee2e2;
+  color:var(--danger);
+}
+.score-box{
+  padding:22px;
+  background:#eff6ff;
+  text-align:center;
+  border-radius:14px;
+  margin-top:18px;
+}
+.score{
+  font-size:52px;
+  font-weight:bold;
+  color:var(--primary);
+}
+.result-row{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.result-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.notice{
+  padding:12px;
+  background:#fff7ed;
+  border:1px solid #fed7aa;
+  border-radius:8px;
+  font-size:13px;
+  margin:12px 0;
+}
+.footer{
+  text-align:center;
+  padding:20px 5px;
+  font-size:12px;
+  color:var(--muted);
+}
+.hidden{display:none!important}
+@media(max-width:560px){
+  .container{padding:10px}
+  .panel{padding:15px}
+  .question{padding:13px}
+  .options{grid-template-columns:repeat(2,1fr)}
+  .character{font-size:54px}
+  .option{font-size:24px}
+  .step{font-size:11px}
+  .key{min-width:32px;padding:6px;font-size:18px}
+  .btn{padding:11px 15px}
+}
+@media print{
+  button,.home,.language-row,.footer{display:none!important}
+  body{background:white}
+  .panel{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+  <a class="home" href="index.html">⌂ HOME</a>
+  <h1>서울대 한국어 1A</h1>
+  <h2 style="margin:5px 0">한글 배우기</h2>
+  <p>자음 · 모음 · 받침</p>
+  <p>Learning Hangeul</p>
+  <p>3 STAGES · 90 QUESTIONS</p>
+</header>
+
+<div class="panel language-row">
+  <strong>🌐 안내 언어 / Language</strong>
+  <select id="language" onchange="changeLanguage(this.value)">
+    <option value="ko">한국어</option>
+    <option value="en">English</option>
+    <option value="vi">Tiếng Việt</option>
+    <option value="mn">Монгол хэл</option>
+    <option value="zh">中文</option>
+  </select>
+</div>
+
+<div id="progressPanel" class="panel">
+  <div class="steps" id="steps"></div>
+  <div class="substeps" id="substeps"></div>
+  <div class="progress-label">
+    <span id="progressText"></span>
+    <span id="progressPercent"></span>
+  </div>
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+  <div id="totalProgress" class="translation"></div>
+</div>
+
+<div id="quizPanel" class="panel">
+  <h2 id="sectionTitle" class="section-title"></h2>
+  <div id="sectionInstruction" class="instruction"></div>
+  <div id="audioNotice" class="notice hidden"></div>
+  <div id="questionList"></div>
+  <div class="actions" id="mainActions"></div>
+  <div id="sectionResult"></div>
+</div>
+
+<div id="finalPanel" class="panel hidden"></div>
+
+<footer class="footer">
+  서울대 한국어 1A · 한글 배우기 복습 활동
+  <br>
+  Korean Language Learning Activity
+  <div style="margin-top:12px">
+    <button class="btn btn-danger" onclick="resetAll()">
+      전체 초기화 / Reset all
+    </button>
+  </div>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   1. 다국어 안내
+========================================= */
+
+const LANG = {
+  ko:{
+    stages:["문자 인식","음절 구성","단어 활용"],
+    sections:[
+      "모음 구별하기","자음 구별하기","받침 구별하기",
+      "한글 만들기","한글 분해하기","음절 듣기",
+      "그림 보고 읽기","단어 듣기","단어 쓰기"
+    ],
+    prompts:[
+      "다음 글자에 있는 모음을 고르세요.",
+      "다음 글자의 첫 번째 자음을 고르세요.",
+      "다음 글자의 받침을 고르세요.",
+      "자음과 모음을 합쳐 알맞은 글자를 고르세요.",
+      "글자를 자음, 모음, 받침으로 나누세요.",
+      "소리를 듣고 알맞은 글자를 고르세요.",
+      "그림을 보고 알맞은 단어를 고르세요.",
+      "소리를 듣고 알맞은 단어를 고르세요.",
+      "그림을 보고 알맞은 단어를 쓰세요."
+    ],
+    check:"채점하기",
+    next:"다음 단계",
+    retry:"틀린 문제 다시 풀기",
+    correct:"정답입니다!",
+    wrong:"틀렸습니다.",
+    answer:"정답",
+    required:"모든 문제에 답하세요.",
+    passed:"통과했습니다!",
+    failed:"70점 이상 받아야 다음 단계로 이동할 수 있습니다.",
+    listen:"듣기",
+    slow:"천천히 듣기",
+    initial:"자음",
+    vowel:"모음",
+    final:"받침",
+    none:"없음",
+    choose:"선택",
+    delete:"지우기",
+    clear:"다시 쓰기",
+    add:"글자 추가",
+    type:"한글을 입력하세요.",
+    keyboard:"한글 조합 자판",
+    score:"점수",
+    result:"최종 학습 결과",
+    complete:"모든 학습을 완료했습니다!",
+    screenshot:"이 화면을 캡처해서 선생님께 보내세요.",
+    review:"복습 추천 영역",
+    perfect:"모든 영역을 잘 학습했습니다!",
+    reset:"모든 학습 기록을 삭제하고 처음부터 시작할까요?",
+    total:"전체 진행",
+    answered:"응답 완료",
+    audioError:"한국어 음성을 사용할 수 없습니다. 기기의 한국어 TTS 설정을 확인하세요.",
+    audioInfo:"듣기 버튼을 누르면 한국어 음성이 재생됩니다. 음성 품질은 기기에 따라 다를 수 있습니다.",
+    composeError:"자음과 모음을 먼저 선택하세요.",
+    firstScore:"첫 응시 점수",
+    latestScore:"최종 점수",
+    rule:"모든 문제에 답하고 70점 이상을 받으세요."
+  },
+  en:{
+    stages:["Letter recognition","Syllable building","Word practice"],
+    sections:[
+      "Recognizing vowels","Recognizing consonants",
+      "Recognizing final consonants","Building syllables",
+      "Separating syllables","Listening to syllables",
+      "Reading words","Listening to words","Writing words"
+    ],
+    prompts:[
+      "Choose the vowel in the syllable.",
+      "Choose the initial consonant.",
+      "Choose the final consonant.",
+      "Combine the letters and choose the correct syllable.",
+      "Separate the syllable into its three parts.",
+      "Listen and choose the correct syllable.",
+      "Look at the picture and choose the correct word.",
+      "Listen and choose the correct word.",
+      "Look at the picture and type the correct word."
+    ],
+    check:"Check answers",next:"Next",retry:"Retry incorrect answers",
+    correct:"Correct!",wrong:"Incorrect.",answer:"Answer",
+    required:"Answer every question.",
+    passed:"Passed!",failed:"You need at least 70% to continue.",
+    listen:"Listen",slow:"Listen slowly",
+    initial:"Initial",vowel:"Vowel",final:"Final",
+    none:"None",choose:"Select",delete:"Delete",clear:"Clear",
+    add:"Add syllable",type:"Type in Korean",keyboard:"Hangeul keyboard",
+    score:"Score",result:"Final learning results",
+    complete:"You have completed all activities!",
+    screenshot:"Take a screenshot and send it to your teacher.",
+    review:"Recommended review",perfect:"Well done in every section!",
+    reset:"Delete all progress and start again?",
+    total:"Overall progress",answered:"Answered",
+    audioError:"Korean speech is unavailable. Check the Korean TTS settings on your device.",
+    audioInfo:"Tap Listen to hear Korean. Voice quality may vary by device.",
+    composeError:"Select an initial consonant and a vowel first.",
+    firstScore:"First attempt",latestScore:"Final score",
+    rule:"Answer all questions and score at least 70%."
+  },
+  vi:{
+    stages:["Nhận biết chữ","Ghép âm tiết","Luyện tập từ"],
+    sections:[
+      "Phân biệt nguyên âm","Phân biệt phụ âm",
+      "Phân biệt phụ âm cuối","Ghép chữ Hàn",
+      "Tách âm tiết","Nghe âm tiết",
+      "Đọc từ qua hình ảnh","Nghe từ","Viết từ"
+    ],
+    prompts:[
+      "Hãy chọn nguyên âm có trong chữ.",
+      "Hãy chọn phụ âm đầu của chữ.",
+      "Hãy chọn phụ âm cuối của chữ.",
+      "Hãy ghép các chữ cái và chọn âm tiết đúng.",
+      "Hãy tách chữ thành phụ âm đầu, nguyên âm và phụ âm cuối.",
+      "Hãy nghe và chọn âm tiết đúng.",
+      "Hãy nhìn hình và chọn từ đúng.",
+      "Hãy nghe và chọn từ đúng.",
+      "Hãy nhìn hình và viết từ đúng."
+    ],
+    check:"Chấm bài",next:"Tiếp theo",retry:"Làm lại câu sai",
+    correct:"Chính xác!",wrong:"Chưa đúng.",answer:"Đáp án",
+    required:"Hãy trả lời tất cả các câu hỏi.",
+    passed:"Đã đạt!",failed:"Bạn cần đạt ít nhất 70 điểm để tiếp tục.",
+    listen:"Nghe",slow:"Nghe chậm",
+    initial:"Phụ âm đầu",vowel:"Nguyên âm",final:"Phụ âm cuối",
+    none:"Không có",choose:"Chọn",delete:"Xóa",clear:"Viết lại",
+    add:"Thêm chữ",type:"Nhập chữ tiếng Hàn",
+    keyboard:"Bàn phím ghép chữ Hàn",
+    score:"Điểm",result:"Kết quả học tập",
+    complete:"Bạn đã hoàn thành tất cả bài tập!",
+    screenshot:"Hãy chụp màn hình và gửi cho giáo viên.",
+    review:"Nội dung cần ôn tập",perfect:"Bạn đã làm tốt tất cả các phần!",
+    reset:"Bạn có muốn xóa toàn bộ kết quả và làm lại không?",
+    total:"Tiến độ tổng thể",answered:"Đã trả lời",
+    audioError:"Không có giọng tiếng Hàn. Hãy kiểm tra cài đặt giọng đọc trên thiết bị.",
+    audioInfo:"Nhấn nút nghe để nghe tiếng Hàn. Chất lượng giọng đọc tùy thuộc vào thiết bị.",
+    composeError:"Hãy chọn phụ âm đầu và nguyên âm trước.",
+    firstScore:"Điểm lần đầu",latestScore:"Điểm cuối",
+    rule:"Trả lời tất cả câu hỏi và đạt ít nhất 70 điểm."
+  },
+  mn:{
+    stages:["Үсэг таних","Үе бүтээх","Үг давтах"],
+    sections:[
+      "Эгшиг ялгах","Гийгүүлэгч ялгах",
+      "Төгсгөлийн гийгүүлэгч ялгах","Үе бүтээх",
+      "Үе задлах","Үе сонсох",
+      "Зураг хараад үг унших","Үг сонсох","Үг бичих"
+    ],
+    prompts:[
+      "Үе дэх эгшгийг сонгоно уу.",
+      "Эхний гийгүүлэгчийг сонгоно уу.",
+      "Төгсгөлийн гийгүүлэгчийг сонгоно уу.",
+      "Үсгүүдийг нийлүүлж зөв үеийг сонгоно уу.",
+      "Үеийг эхний гийгүүлэгч, эгшиг, төгсгөлийн гийгүүлэгч болгон задлаарай.",
+      "Сонсоод зөв үеийг сонгоно уу.",
+      "Зургийг хараад зөв үгийг сонгоно уу.",
+      "Сонсоод зөв үгийг сонгоно уу.",
+      "Зургийг хараад зөв үгийг бичнэ үү."
+    ],
+    check:"Шалгах",next:"Дараах",retry:"Буруу хариултаа дахин хийх",
+    correct:"Зөв!",wrong:"Буруу.",answer:"Зөв хариулт",
+    required:"Бүх асуултад хариулна уу.",
+    passed:"Тэнцлээ!",failed:"Үргэлжлүүлэхийн тулд 70-аас доошгүй оноо авна уу.",
+    listen:"Сонсох",slow:"Удаан сонсох",
+    initial:"Эхний гийгүүлэгч",vowel:"Эгшиг",
+    final:"Төгсгөлийн гийгүүлэгч",
+    none:"Байхгүй",choose:"Сонгох",delete:"Устгах",clear:"Цэвэрлэх",
+    add:"Үе нэмэх",type:"Солонгосоор бичнэ үү",
+    keyboard:"Хангыль үсгийн гар",
+    score:"Оноо",result:"Сургалтын үр дүн",
+    complete:"Бүх дасгалыг дуусгалаа!",
+    screenshot:"Дэлгэцийн зураг авч багшдаа илгээнэ үү.",
+    review:"Давтах хэсэг",perfect:"Бүх хэсгийг сайн хийлээ!",
+    reset:"Бүх үр дүнг устгаад дахин эхлэх үү?",
+    total:"Нийт явц",answered:"Хариулсан",
+    audioError:"Солонгос дуу хоолой байхгүй байна. Төхөөрөмжийн тохиргоог шалгана уу.",
+    audioInfo:"Сонсох товчийг дарна уу. Дууны чанар төхөөрөмжөөс хамаарна.",
+    composeError:"Эхний гийгүүлэгч болон эгшгийг сонгоно уу.",
+    firstScore:"Эхний оноо",latestScore:"Эцсийн оноо",
+    rule:"Бүх асуултад хариулж, 70-аас доошгүй оноо аваарай."
+  },
+  zh:{
+    stages:["识别字母","拼写音节","单词练习"],
+    sections:[
+      "辨认元音","辨认辅音","辨认收音",
+      "拼写韩文字","拆分音节","音节听力",
+      "看图认词","单词听力","单词书写"
+    ],
+    prompts:[
+      "请选择这个字中的元音。",
+      "请选择这个字的初声辅音。",
+      "请选择这个字的收音。",
+      "请组合字母并选择正确的音节。",
+      "请将音节拆分为初声、中声和终声。",
+      "请听录音并选择正确的音节。",
+      "请看图片并选择正确的单词。",
+      "请听录音并选择正确的单词。",
+      "请看图片并写出正确的单词。"
+    ],
+    check:"提交答案",next:"下一阶段",retry:"重做错题",
+    correct:"回答正确！",wrong:"回答错误。",answer:"正确答案",
+    required:"请回答所有问题。",
+    passed:"通过！",failed:"达到70分才能进入下一阶段。",
+    listen:"听一听",slow:"慢速播放",
+    initial:"初声",vowel:"元音",final:"收音",
+    none:"无",choose:"请选择",delete:"删除",clear:"清空",
+    add:"添加音节",type:"请输入韩文",keyboard:"韩文拼写键盘",
+    score:"分数",result:"最终学习结果",
+    complete:"已完成所有练习！",
+    screenshot:"请截图并发送给老师。",
+    review:"建议复习的内容",perfect:"所有部分都完成得很好！",
+    reset:"是否删除所有学习记录并重新开始？",
+    total:"总进度",answered:"已回答",
+    audioError:"无法使用韩语语音，请检查设备的韩语语音设置。",
+    audioInfo:"点击播放按钮听韩语。语音质量因设备而异。",
+    composeError:"请先选择初声辅音和元音。",
+    firstScore:"首次成绩",latestScore:"最终成绩",
+    rule:"请完成所有问题并达到70分。"
+  }
+};
+
+/* =========================================
+   2. 한글 자모 데이터 및 조합 함수
+========================================= */
+
+const INITIALS = [
+  "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ",
+  "ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+];
+
+const VOWELS = [
+  "ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ",
+  "ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ",
+  "ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"
+];
+
+const FINALS = [
+  "","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ",
+  "ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ",
+  "ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+];
+
+const SIMPLE_FINALS = [
+  "","ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ",
+  "ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","ㄲ","ㅆ"
+];
+
+function combineHangul(initial,vowel,final=""){
+  const i=INITIALS.indexOf(initial);
+  const v=VOWELS.indexOf(vowel);
+  const f=FINALS.indexOf(final);
+  if(i<0||v<0||f<0)return "";
+  return String.fromCharCode(0xAC00+(i*21+v)*28+f);
+}
+
+function splitHangul(letter){
+  const code=letter.charCodeAt(0)-0xAC00;
+  if(code<0||code>11171)return ["","",""];
+  return [
+    INITIALS[Math.floor(code/588)],
+    VOWELS[Math.floor((code%588)/28)],
+    FINALS[code%28]
+  ];
+}
+
+function describeHangul(text){
+  return [...text].map(char=>{
+    const p=splitHangul(char);
+    if(!p[0])return char;
+    return p.filter(Boolean).join(" + ")+" = "+char;
+  }).join(" / ");
+}
+
+function shuffle(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+
+/* =========================================
+   3. 문제 데이터: 9개 영역 × 10문항
+========================================= */
+
+function choice(display,answer,options){
+  return {type:"choice",display,answer,options};
+}
+function audio(answer,options){
+  return {type:"audio",answer,options};
+}
+function picture(image,answer,options){
+  return {type:"picture",image,answer,options};
+}
+function writing(image,answer){
+  return {type:"writing",image,answer};
+}
+function decomposition(display){
+  return {type:"decomposition",display,answer:splitHangul(display)};
+}
+
+const QUESTIONS = [
+
+/* 1-1. 모음 구별하기 */
+[
+  choice("나","ㅏ",["ㅏ","ㅓ","ㅗ","ㅜ"]),
+  choice("너","ㅓ",["ㅏ","ㅓ","ㅕ","ㅑ"]),
+  choice("모","ㅗ",["ㅗ","ㅜ","ㅡ","ㅓ"]),
+  choice("수","ㅜ",["ㅜ","ㅠ","ㅗ","ㅡ"]),
+  choice("그","ㅡ",["ㅡ","ㅣ","ㅜ","ㅗ"]),
+  choice("미","ㅣ",["ㅣ","ㅡ","ㅏ","ㅓ"]),
+  choice("야","ㅑ",["ㅑ","ㅏ","ㅕ","ㅓ"]),
+  choice("녀","ㅕ",["ㅕ","ㅓ","ㅑ","ㅏ"]),
+  choice("배","ㅐ",["ㅐ","ㅔ","ㅒ","ㅖ"]),
+  choice("과","ㅘ",["ㅘ","ㅝ","ㅙ","ㅚ"])
+],
+
+/* 1-2. 자음 구별하기 */
+[
+  choice("가","ㄱ",["ㄱ","ㄴ","ㄷ","ㄹ"]),
+  choice("나","ㄴ",["ㄴ","ㄹ","ㄱ","ㅁ"]),
+  choice("다","ㄷ",["ㄷ","ㅌ","ㄸ","ㄱ"]),
+  choice("라","ㄹ",["ㄹ","ㄴ","ㄷ","ㅁ"]),
+  choice("마","ㅁ",["ㅁ","ㅂ","ㅇ","ㅎ"]),
+  choice("바","ㅂ",["ㅂ","ㅍ","ㅃ","ㅁ"]),
+  choice("차","ㅊ",["ㅈ","ㅊ","ㅉ","ㅅ"]),
+  choice("카","ㅋ",["ㄱ","ㄲ","ㅋ","ㅌ"]),
+  choice("따","ㄸ",["ㄷ","ㄸ","ㅌ","ㅃ"]),
+  choice("싸","ㅆ",["ㅅ","ㅆ","ㅈ","ㅉ"])
+],
+
+/* 1-3. 받침 구별하기 */
+[
+  choice("국","ㄱ",["ㄱ","ㄴ","ㄷ","ㄹ"]),
+  choice("산","ㄴ",["ㄴ","ㅁ","ㅇ","ㄹ"]),
+  choice("닫","ㄷ",["ㄷ","ㅅ","ㅈ","ㅌ"]),
+  choice("달","ㄹ",["ㄹ","ㄴ","ㄱ","ㅁ"]),
+  choice("밤","ㅁ",["ㅁ","ㅂ","ㅇ","ㄴ"]),
+  choice("밥","ㅂ",["ㅂ","ㅁ","ㅍ","ㄱ"]),
+  choice("강","ㅇ",["ㅇ","ㅁ","ㄴ","ㄱ"]),
+  choice("옷","ㅅ",["ㅅ","ㄷ","ㅈ","ㅆ"]),
+  choice("꽃","ㅊ",["ㅊ","ㅈ","ㅅ","ㄷ"]),
+  choice("책","ㄱ",["ㄱ","ㅋ","ㄲ","ㅂ"])
+],
+
+/* 2-1. 한글 만들기 */
+[
+  choice("ㄱ + ㅏ","가",["가","거","나","카"]),
+  choice("ㄴ + ㅓ","너",["너","나","노","누"]),
+  choice("ㅁ + ㅗ","모",["모","무","보","머"]),
+  choice("ㅅ + ㅜ","수",["수","소","서","주"]),
+  choice("ㅎ + ㅏ + ㄴ","한",["한","하","함","항"]),
+  choice("ㅁ + ㅜ + ㄹ","물",["물","문","몰","뮬"]),
+  choice("ㅂ + ㅏ + ㅁ","밤",["밤","밥","반","방"]),
+  choice("ㄱ + ㅗ + ㅇ","공",["공","곰","곤","궁"]),
+  choice("ㅊ + ㅐ + ㄱ","책",["책","채","챈","잭"]),
+  choice("ㄷ + ㅏ + ㄹ","달",["달","단","담","딸"])
+],
+
+/* 2-2. 한글 분해하기 */
+[
+  decomposition("가"),
+  decomposition("너"),
+  decomposition("모"),
+  decomposition("수"),
+  decomposition("산"),
+  decomposition("문"),
+  decomposition("발"),
+  decomposition("곰"),
+  decomposition("밥"),
+  decomposition("빵")
+],
+
+/* 2-3. 음절 듣기 */
+[
+  audio("가",["가","거","고","구"]),
+  audio("너",["나","너","노","누"]),
+  audio("까",["가","까","카","다"]),
+  audio("타",["다","따","타","파"]),
+  audio("포",["보","뽀","포","토"]),
+  audio("미",["미","니","비","리"]),
+  audio("감",["감","간","강","갈"]),
+  audio("문",["무","문","물","뭉"]),
+  audio("공",["공","곰","곤","골"]),
+  audio("발",["발","반","밤","방"])
+],
+
+/* 3-1. 그림 보고 단어 고르기 */
+[
+  picture("🍎","사과",["사과","사자","사탕","과자"]),
+  picture("🌳","나무",["나무","나비","나이","나무늘보"]),
+  picture("🍌","바나나",["바나나","바다","바지","나비"]),
+  picture("🥛","우유",["우유","오이","우산","두유"]),
+  picture("🎒","가방",["가방","가게","가위","가수"]),
+  picture("🌙","달",["달","딸","돌","닭"]),
+  picture("🐻","곰",["곰","공","콩","꿈"]),
+  picture("🍞","빵",["빵","방","밥","밤"]),
+  picture("👒","모자",["모자","모기","바지","과자"]),
+  picture("🍇","포도",["포도","파도","포크","구두"])
+],
+
+/* 3-2. 단어 듣기 */
+[
+  audio("가방",["가방","가게","가족","가수"]),
+  audio("나무",["나무","나비","나이","나누"]),
+  audio("바다",["바다","바지","바구니","바나나"]),
+  audio("우유",["우유","오이","우산","두유"]),
+  audio("사과",["사과","과자","사자","사탕"]),
+  audio("한국",["한국","한강","한글","학교"]),
+  audio("신문",["신문","신발","신호","질문"]),
+  audio("모자",["모자","모기","모래","바지"]),
+  audio("기차",["기차","기타","기자","기계"]),
+  audio("토끼",["토끼","도끼","토기","코끼리"])
+],
+
+/* 3-3. 그림 보고 직접 쓰기 */
+[
+  writing("🥒","오이"),
+  writing("☂️","우산"),
+  writing("👖","바지"),
+  writing("🍓","딸기"),
+  writing("🐰","토끼"),
+  writing("🏠","집"),
+  writing("👄","입"),
+  writing("🌸","꽃"),
+  writing("📚","책"),
+  writing("🚆","기차")
+]
+
+];
+
+/* =========================================
+   4. 학습 상태 저장
+========================================= */
+
+const STORAGE_KEY="snu_1a_hangeul_quiz_v1";
+
+function createState(){
+  return {
+    language:"vi",
+    section:0,
+    answers:{},
+    graded:{},
+    correct:{},
+    firstScores:{},
+    scores:{},
+    passed:{},
+    orders:{},
+    optionOrders:{},
+    completed:false
+  };
+}
+
+function loadState(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const data=JSON.parse(saved);
+      if(data&&Number.isInteger(data.section)){
+        return {...createState(),...data};
+      }
+    }
+  }catch(e){}
+  return createState();
+}
+
+let state=loadState();
+let retryMode=false;
+let retryIndexes=[];
+let composeStates={};
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  }catch(e){}
+}
+
+function T(){
+  return LANG[state.language]||LANG.ko;
+}
+
+function id(section,index){
+  return section+"_"+index;
+}
+
+function esc(value){
+  return String(value??"")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
+}
+
+function changeLanguage(language){
+  state.language=LANG[language]?language:"ko";
+  saveState();
+  render();
+}
+
+function getOrder(section){
+  if(!state.orders[section]){
+    state.orders[section]=shuffle(
+      QUESTIONS[section].map((_,i)=>i)
+    );
+    saveState();
+  }
+  return state.orders[section];
+}
+
+function getOptions(section,index){
+  const key=id(section,index);
+  if(!state.optionOrders[key]){
+    state.optionOrders[key]=shuffle(
+      QUESTIONS[section][index].options
+    );
+    saveState();
+  }
+  return state.optionOrders[key];
+}
+
+function resetAll(){
+  if(!confirm(T().reset))return;
+  const language=state.language;
+  state=createState();
+  state.language=language;
+  retryMode=false;
+  retryIndexes=[];
+  composeStates={};
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+  saveState();
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================================
+   5. 한국어 음성 재생
+========================================= */
+
+let koreanVoices=[];
+
+function loadVoices(){
+  if(!("speechSynthesis" in window))return;
+  koreanVoices=speechSynthesis.getVoices()
+    .filter(v=>/^ko([-_]|$)/i.test(v.lang));
+}
+
+if("speechSynthesis" in window){
+  loadVoices();
+  speechSynthesis.addEventListener("voiceschanged",loadVoices);
+}
+
+function playAudio(section,index,rate){
+  if(!("speechSynthesis" in window)){
+    alert(T().audioError);
+    return;
+  }
+
+  loadVoices();
+
+  if(!koreanVoices.length){
+    alert(T().audioError);
+    return;
+  }
+
+  const word=QUESTIONS[section][index].answer;
+  const utterance=new SpeechSynthesisUtterance(word);
+  const voice=koreanVoices.find(v=>v.localService)
+    ||koreanVoices[0];
+
+  utterance.voice=voice;
+  utterance.lang="ko-KR";
+  utterance.rate=rate;
+  utterance.pitch=1;
+  utterance.volume=1;
+  utterance.onerror=function(event){
+    if(event.error!=="canceled"&&event.error!=="interrupted"){
+      alert(T().audioError);
+    }
+  };
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+/* =========================================
+   6. 진행 상태 표시
+========================================= */
+
+function isAnswered(section,index){
+  const key=id(section,index);
+  const a=state.answers[key];
+  const q=QUESTIONS[section][index];
+
+  if(q.type==="decomposition"){
+    return Array.isArray(a)&&a.length===3
+      &&a.every(v=>v!==null&&v!==undefined);
+  }
+  return typeof a==="string"&&a.trim().length>0;
+}
+
+function countAnswered(section){
+  return QUESTIONS[section]
+    .filter((_,i)=>isAnswered(section,i)).length;
+}
+
+function renderProgress(){
+  const section=Math.min(state.section,8);
+  const stage=Math.floor(section/3);
+  const lang=T();
+
+  document.getElementById("steps").innerHTML=
+    lang.stages.map((name,i)=>{
+      const done=[i*3,i*3+1,i*3+2]
+        .every(n=>state.passed[n]);
+
+      const cls=done?"done":i===stage?"active":"";
+
+      return `<div class="step ${cls}">
+        <strong>STEP ${i+1}</strong><br>
+        ${esc(LANG.ko.stages[i])}
+        ${state.language!=="ko"?
+          `<br>${esc(name)}`:""}
+        ${done?"<br>✓":""}
+      </div>`;
+    }).join("");
+
+  document.getElementById("substeps").innerHTML=
+    [stage*3,stage*3+1,stage*3+2].map((n,i)=>{
+      const cls=state.passed[n]?"done":n===section?"active":"";
+      return `<div class="substep ${cls}">
+        ${stage+1}-${i+1}<br>
+        ${esc(LANG.ko.sections[n])}
+        ${state.passed[n]?" ✓":""}
+      </div>`;
+    }).join("");
+
+  const answered=countAnswered(section);
+  document.getElementById("progressText").textContent=
+    `${lang.answered}: ${answered}/10`;
+
+  document.getElementById("progressPercent").textContent=
+    `${answered*10}%`;
+
+  document.getElementById("progressFill").style.width=
+    `${answered*10}%`;
+
+  let total=0;
+  for(let s=0;s<9;s++)total+=countAnswered(s);
+
+  document.getElementById("totalProgress").textContent=
+    `${lang.total}: ${total}/90 (${Math.round(total/90*100)}%)`;
+}
+
+/* =========================================
+   7. 문제 화면 출력
+========================================= */
+
+function render(){
+  document.getElementById("language").value=state.language;
+  renderProgress();
+
+  if(state.completed){
+    document.getElementById("quizPanel").classList.add("hidden");
+    document.getElementById("finalPanel").classList.remove("hidden");
+    renderFinal();
+    return;
+  }
+
+  document.getElementById("quizPanel").classList.remove("hidden");
+  document.getElementById("finalPanel").classList.add("hidden");
+
+  const section=state.section;
+  const lang=T();
+  const stage=Math.floor(section/3)+1;
+  const sub=section%3+1;
+
+  document.getElementById("sectionTitle").textContent=
+    `${stage}-${sub}. ${LANG.ko.sections[section]}`;
+
+  document.getElementById("sectionInstruction").innerHTML=
+    `<strong>${esc(LANG.ko.prompts[section])}</strong>
+    ${state.language!=="ko"?
+      `<div class="translation">${esc(lang.prompts[section])}</div>`:""}
+    <div class="translation">${esc(lang.rule)}</div>`;
+
+  const audioNotice=document.getElementById("audioNotice");
+  if(section===5||section===7){
+    audioNotice.classList.remove("hidden");
+    audioNotice.textContent=lang.audioInfo;
+  }else{
+    audioNotice.classList.add("hidden");
+  }
+
+  const indexes=retryMode?retryIndexes:getOrder(section);
+
+  document.getElementById("questionList").innerHTML=
+    indexes.map((index,pos)=>
+      renderQuestion(section,index,pos)
+    ).join("");
+
+  renderActions();
+  renderSectionResult();
+}
+
+function renderQuestion(section,index,pos){
+  const q=QUESTIONS[section][index];
+  const key=id(section,index);
+  const lang=T();
+
+  let html=`<div class="question" id="q_${key}">
+    <div class="question-number">
+      QUESTION ${pos+1} / ${retryMode?retryIndexes.length:10}
+    </div>
+    <div class="question-prompt">
+      ${esc(LANG.ko.prompts[section])}
+      ${state.language!=="ko"?
+        `<div class="translation">${esc(lang.prompts[section])}</div>`:""}
+    </div>`;
+
+  if(q.type==="audio"){
+    html+=`<div class="audio-box">
+      <button class="audio-button"
+        onclick="playAudio(${section},${index},1)">
+        🔊 ${esc(lang.listen)}
+      </button>
+      <button class="audio-button"
+        onclick="playAudio(${section},${index},0.75)">
+        🐢 ${esc(lang.slow)}
+      </button>
+    </div>`;
+  }
+
+  if(q.type==="picture"||q.type==="writing"){
+    html+=`<div class="picture" aria-hidden="true">
+      ${q.image}
+    </div>`;
+  }
+
+  if(q.display){
+    const cls=section===3?"combination":"";
+    html+=`<div class="character ${cls}">
+      ${esc(q.display)}
+    </div>`;
+  }
+
+  if(q.type==="decomposition"){
+    html+=renderDecomposition(section,index);
+  }else if(q.type==="writing"){
+    html+=renderWriting(section,index);
+  }else{
+    html+=renderChoices(section,index);
+  }
+
+  if(state.graded[key]){
+    html+=renderFeedback(section,index);
+  }
+
+  html+="</div>";
+  return html;
+}
+
+function renderChoices(section,index){
+  const q=QUESTIONS[section][index];
+  const key=id(section,index);
+  const answer=state.answers[key];
+  const graded=state.graded[key];
+  const options=getOptions(section,index);
+
+  return `<div class="options">
+    ${options.map((option,i)=>{
+      let cls=answer===option?"selected":"";
+
+      if(graded){
+        if(option===q.answer)cls="correct";
+        else if(answer===option)cls="wrong";
+      }
+
+      return `<button
+        class="option ${cls}"
+        ${graded?"disabled":""}
+        onclick="selectAnswer(${section},${index},${i})">
+        ${esc(option)}
+      </button>`;
+    }).join("")}
+  </div>`;
+}
+
+function selectAnswer(section,index,optionIndex){
+  const key=id(section,index);
+  if(state.graded[key])return;
+
+  state.answers[key]=getOptions(section,index)[optionIndex];
+  saveState();
+  refreshQuestion(section,index);
+  renderProgress();
+}
+
+function refreshQuestion(section,index){
+  const indexes=retryMode?retryIndexes:getOrder(section);
+  const element=document.getElementById("q_"+id(section,index));
+  if(element){
+    element.outerHTML=renderQuestion(
+      section,index,indexes.indexOf(index)
+    );
+  }
+}
+
+/* =========================================
+   8. 음절 분해 문제
+========================================= */
+
+function renderDecomposition(section,index){
+  const key=id(section,index);
+  const lang=T();
+  const current=state.answers[key]||[null,null,null];
+  const disabled=state.graded[key]?"disabled":"";
+
+  const labels=[lang.initial,lang.vowel,lang.final];
+
+  const lists=[
+    INITIALS,
+    VOWELS,
+    SIMPLE_FINALS
+  ];
+
+  return `<div class="decompose">
+    ${lists.map((list,part)=>{
+      return `<label>
+        ${esc(labels[part])}
+        <select ${disabled}
+          onchange="setPart(${section},${index},${part},this.value)">
+          <option value="__choose__"
+            ${current[part]===null?"selected":""}>
+            ${esc(lang.choose)}
+          </option>
+          ${list.map(value=>`
+            <option value="${esc(value)}"
+              ${current[part]===value?"selected":""}>
+              ${esc(value||lang.none)}
+            </option>
+          `).join("")}
+        </select>
+      </label>`;
+    }).join("")}
+  </div>`;
+}
+
+function setPart(section,index,part,value){
+  const key=id(section,index);
+  if(state.graded[key])return;
+
+  const current=state.answers[key]||[null,null,null];
+  current[part]=value==="__choose__"?null:value;
+  state.answers[key]=current;
+  saveState();
+  renderProgress();
+}
+
+/* =========================================
+   9. 쓰기 문제 및 화면 내 한글 자판
+========================================= */
+
+function getComposeState(key){
+  if(!composeStates[key]){
+    composeStates[key]={initial:"",vowel:"",final:""};
+  }
+  return composeStates[key];
+}
+
+function renderWriting(section,index){
+  const key=id(section,index);
+  const lang=T();
+  const current=state.answers[key]||"";
+  const graded=state.graded[key];
+  const c=getComposeState(key);
+
+  let html=`
+    <input
+      class="answer-input"
+      id="input_${key}"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      placeholder="${esc(lang.type)}"
+      value="${esc(current)}"
+      ${graded?"disabled":""}
+      oninput="setWrittenAnswer(${section},${index},this.value)"
+    >`;
+
+  if(graded)return html;
+
+  html+=`<details class="keyboard">
+    <summary style="cursor:pointer;font-weight:bold">
+      ⌨ ${esc(lang.keyboard)}
+    </summary>
+
+    <div class="keyboard-title">
+      ① 자음 / ${esc(lang.initial)}
+    </div>
+    <div class="key-row">
+      ${INITIALS.map((v,i)=>`
+        <button class="key ${c.initial===v?"active":""}"
+          onclick="chooseJamo(${section},${index},'initial',${i})">
+          ${v}
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="keyboard-title">
+      ② 모음 / ${esc(lang.vowel)}
+    </div>
+    <div class="key-row">
+      ${VOWELS.map((v,i)=>`
+        <button class="key ${c.vowel===v?"active":""}"
+          onclick="chooseJamo(${section},${index},'vowel',${i})">
+          ${v}
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="keyboard-title">
+      ③ 받침 / ${esc(lang.final)}
+    </div>
+    <div class="key-row">
+      ${SIMPLE_FINALS.map((v,i)=>`
+        <button class="key ${c.final===v?"active":""}"
+          onclick="chooseJamo(${section},${index},'final',${i})">
+          ${esc(v||lang.none)}
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="compose-preview">
+      <div class="compose-cell">
+        <small>${esc(lang.initial)}</small>
+        <span id="preview_initial_${key}">
+          ${esc(c.initial||"－")}
+        </span>
+      </div>
+      +
+      <div class="compose-cell">
+        <small>${esc(lang.vowel)}</small>
+        <span id="preview_vowel_${key}">
+          ${esc(c.vowel||"－")}
+        </span>
+      </div>
+      +
+      <div class="compose-cell">
+        <small>${esc(lang.final)}</small>
+        <span id="preview_final_${key}">
+          ${esc(c.final||"－")}
+        </span>
+      </div>
+      =
+      <div class="compose-cell"
+        style="background:#dbeafe;color:#1e40af">
+        <span id="preview_result_${key}">
+          ${combineHangul(c.initial,c.vowel,c.final)||"?"}
+        </span>
+      </div>
+    </div>
+
+    <div class="keyboard-actions">
+      <button class="btn"
+        onclick="addSyllable(${section},${index})">
+        + ${esc(lang.add)}
+      </button>
+      <button class="btn btn-secondary"
+        onclick="deleteLetter(${section},${index})">
+        ⌫ ${esc(lang.delete)}
+      </button>
+      <button class="btn btn-secondary"
+        onclick="clearWritten(${section},${index})">
+        ${esc(lang.clear)}
+      </button>
+    </div>
+  </details>`;
+
+  return html;
+}
+
+function setWrittenAnswer(section,index,value){
+  const key=id(section,index);
+  if(state.graded[key])return;
+  state.answers[key]=value;
+  saveState();
+  renderProgress();
+}
+
+function chooseJamo(section,index,part,position){
+  const key=id(section,index);
+  if(state.graded[key])return;
+
+  const c=getComposeState(key);
+  const list=part==="initial"?INITIALS:
+             part==="vowel"?VOWELS:SIMPLE_FINALS;
+
+  c[part]=list[position];
+  updateKeyboard(section,index);
+}
+
+function updateKeyboard(section,index){
+  const key=id(section,index);
+  const c=getComposeState(key);
+
+  for(const part of ["initial","vowel","final"]){
+    const element=document.getElementById(
+      "preview_"+part+"_"+key
+    );
+    if(element)element.textContent=c[part]||"－";
+  }
+
+  const result=document.getElementById("preview_result_"+key);
+  if(result){
+    result.textContent=combineHangul(
+      c.initial,c.vowel,c.final
+    )||"?";
+  }
+
+  const question=document.getElementById("q_"+key);
+  if(!question)return;
+
+  const rows=question.querySelectorAll(".key-row");
+  const values=[c.initial,c.vowel,c.final];
+  const lists=[INITIALS,VOWELS,SIMPLE_FINALS];
+
+  rows.forEach((row,i)=>{
+    row.querySelectorAll(".key").forEach((button,j)=>{
+      button.classList.toggle("active",lists[i][j]===values[i]);
+    });
+  });
+}
+
+function addSyllable(section,index){
+  const key=id(section,index);
+  if(state.graded[key])return;
+
+  const c=getComposeState(key);
+  const syllable=combineHangul(c.initial,c.vowel,c.final);
+
+  if(!syllable){
+    alert(T().composeError);
+    return;
+  }
+
+  state.answers[key]=(state.answers[key]||"")+syllable;
+  composeStates[key]={initial:"",vowel:"",final:""};
+
+  const input=document.getElementById("input_"+key);
+  if(input)input.value=state.answers[key];
+
+  saveState();
+  updateKeyboard(section,index);
+  renderProgress();
+}
+
+function deleteLetter(section,index){
+  const key=id(section,index);
+  if(state.graded[key])return;
+
+  state.answers[key]=[...(state.answers[key]||"")].slice(0,-1).join("");
+
+  const input=document.getElementById("input_"+key);
+  if(input)input.value=state.answers[key];
+
+  saveState();
+  renderProgress();
+}
+
+function clearWritten(section,index){
+  const key=id(section,index);
+  if(state.graded[key])return;
+
+  state.answers[key]="";
+  composeStates[key]={initial:"",vowel:"",final:""};
+
+  const input=document.getElementById("input_"+key);
+  if(input)input.value="";
+
+  saveState();
+  updateKeyboard(section,index);
+  renderProgress();
+}
+
+/* =========================================
+   10. 채점 및 정답 설명
+========================================= */
+
+function normalize(value){
+  return String(value??"").normalize("NFC").trim();
+}
+
+function checkAnswer(section,index){
+  const q=QUESTIONS[section][index];
+  const a=state.answers[id(section,index)];
+
+  if(q.type==="decomposition"){
+    return Array.isArray(a)
+      &&q.answer.every((v,i)=>v===a[i]);
+  }
+
+  return normalize(a)===normalize(q.answer);
+}
+
+function answerDescription(section,index){
+  const q=QUESTIONS[section][index];
+
+  if(section===0){
+    return `${q.display} → ${q.answer}`;
+  }
+  if(section===1){
+    return `${q.display} → ${q.answer}`;
+  }
+  if(section===2){
+    return `${q.display} → ${q.answer}`;
+  }
+  if(q.type==="decomposition"){
+    return q.answer.filter(Boolean).join(" + ")
+      +" = "+q.display;
+  }
+
+  return describeHangul(q.answer);
+}
+
+function renderFeedback(section,index){
+  const key=id(section,index);
+  const q=QUESTIONS[section][index];
+  const lang=T();
+  const correct=state.correct[key];
+
+  const answer=Array.isArray(q.answer)?
+    q.answer.map(v=>v||lang.none).join(" + "):
+    q.answer;
+
+  return `<div class="feedback ${correct?"correct":"wrong"}">
+    <strong>
+      ${correct?"✓":"✗"}
+      ${esc(correct?lang.correct:lang.wrong)}
+    </strong>
+    <br>
+    ${esc(lang.answer)}: <strong>${esc(answer)}</strong>
+    <div>${esc(answerDescription(section,index))}</div>
+  </div>`;
+}
+
+function gradeSection(){
+  const section=state.section;
+  const indexes=retryMode?retryIndexes:getOrder(section);
+
+  const unanswered=indexes.filter(i=>!isAnswered(section,i));
+
+  if(unanswered.length){
+    alert(T().required);
+    const element=document.getElementById(
+      "q_"+id(section,unanswered[0])
+    );
+    if(element)element.scrollIntoView({
+      behavior:"smooth",block:"center"
+    });
+    return;
+  }
+
+  indexes.forEach(index=>{
+    const key=id(section,index);
+    state.graded[key]=true;
+    state.correct[key]=checkAnswer(section,index);
+  });
+
+  const correctCount=QUESTIONS[section].filter(
+    (_,i)=>state.correct[id(section,i)]
+  ).length;
+
+  const score=correctCount*10;
+
+  if(state.firstScores[section]===undefined){
+    state.firstScores[section]=score;
+  }
+
+  state.scores[section]=score;
+  state.passed[section]=score>=70;
+
+  retryMode=false;
+  retryIndexes=[];
+  saveState();
+  render();
+
+  requestAnimationFrame(()=>{
+    document.getElementById("sectionResult")
+      .scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+
+function sectionIsGraded(section){
+  return QUESTIONS[section].every(
+    (_,i)=>state.graded[id(section,i)]
+  );
+}
+
+function renderActions(){
+  const element=document.getElementById("mainActions");
+  const lang=T();
+
+  if(!sectionIsGraded(state.section)||retryMode){
+    element.innerHTML=`
+      <button class="btn"
+        onclick="gradeSection()">
+        ${esc(LANG.ko.check)}
+        ${state.language!=="ko"?
+          " / "+esc(lang.check):""}
+      </button>`;
+  }else{
+    element.innerHTML="";
+  }
+}
+
+function renderSectionResult(){
+  const section=state.section;
+  const element=document.getElementById("sectionResult");
+  const lang=T();
+
+  if(retryMode||!sectionIsGraded(section)){
+    element.innerHTML="";
+    return;
+  }
+
+  const score=state.scores[section]||0;
+  const pass=score>=70;
+  const wrongCount=10-score/10;
+
+  element.innerHTML=`
+    <div class="score-box">
+      <div>${esc(lang.score)}</div>
+      <div class="score">${score}<small style="font-size:20px"> / 100</small></div>
+      <div>
+        ${esc(lang.firstScore)}:
+        ${state.firstScores[section]} / 100
+      </div>
+      <div style="margin-top:10px;font-weight:bold;
+        color:${pass?"#15803d":"#dc2626"}">
+        ${esc(pass?lang.passed:lang.failed)}
+      </div>
+
+      <div class="actions">
+        ${wrongCount>0?`
+          <button class="btn btn-secondary"
+            onclick="retryWrong()">
+            ↻ ${esc(lang.retry)} (${wrongCount})
+          </button>`:""}
+
+        ${pass?`
+          <button class="btn btn-success"
+            onclick="nextSection()">
+            ${esc(lang.next)} →
+          </button>`:""}
+      </div>
+    </div>`;
+}
+
+/* =========================================
+   11. 오답만 다시 풀기
+========================================= */
+
+function retryWrong(){
+  const section=state.section;
+  retryIndexes=getOrder(section).filter(
+    i=>!state.correct[id(section,i)]
+  );
+
+  if(!retryIndexes.length)return;
+
+  retryMode=true;
+
+  retryIndexes.forEach(index=>{
+    const key=id(section,index);
+    delete state.answers[key];
+    delete state.graded[key];
+    delete state.correct[key];
+    delete state.optionOrders[key];
+    delete composeStates[key];
+  });
+
+  state.passed[section]=false;
+  saveState();
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================================
+   12. 다음 영역으로 이동
+========================================= */
+
+function nextSection(){
+  const section=state.section;
+
+  if(!sectionIsGraded(section))return;
+
+  if((state.scores[section]||0)<70){
+    alert(T().failed);
+    return;
+  }
+
+  if(section===8){
+    const allPassed=QUESTIONS.every(
+      (_,i)=>state.passed[i]
+    );
+
+    if(allPassed){
+      state.completed=true;
+    }else{
+      state.section=QUESTIONS.findIndex(
+        (_,i)=>!state.passed[i]
+      );
+    }
+  }else{
+    state.section++;
+  }
+
+  retryMode=false;
+  retryIndexes=[];
+  composeStates={};
+
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+
+  saveState();
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================================
+   13. 최종 결과 및 취약 영역 분석
+========================================= */
+
+function renderFinal(){
+  const lang=T();
+
+  const total=QUESTIONS.reduce(
+    (sum,_,i)=>sum+(state.scores[i]||0),0
+  );
+
+  const firstTotal=QUESTIONS.reduce(
+    (sum,_,i)=>sum+(state.firstScores[i]||0),0
+  );
+
+  const score=Math.round(total/9);
+  const firstScore=Math.round(firstTotal/9);
+  const correctCount=total/10;
+
+  const weak=QUESTIONS.map((_,i)=>i)
+    .filter(i=>(state.firstScores[i]||0)<90)
+    .sort((a,b)=>
+      state.firstScores[a]-state.firstScores[b]
+    );
+
+  document.getElementById("finalPanel").innerHTML=`
+    <div style="text-align:center">
+      <div style="font-size:55px">🏆</div>
+      <h2>${esc(LANG.ko.result)}</h2>
+
+      ${state.language!=="ko"?
+        `<p>${esc(lang.result)}</p>`:""}
+
+      <strong style="color:#15803d">
+        ${esc(lang.complete)}
+      </strong>
+    </div>
+
+    <div class="score-box">
+      <div>${esc(lang.latestScore)}</div>
+      <div class="score">${score}<small style="font-size:20px"> / 100</small></div>
+      <strong>${correctCount} / 90</strong>
+      <p>${esc(lang.firstScore)}: ${firstScore} / 100</p>
+    </div>
+
+    <h3>영역별 학습 결과</h3>
+
+    ${QUESTIONS.map((_,i)=>{
+      const latest=state.scores[i]||0;
+      const first=state.firstScores[i]||0;
+
+      return `<div class="result-row">
+        <div class="result-label">
+          <strong>
+            ${Math.floor(i/3)+1}-${i%3+1}.
+            ${esc(LANG.ko.sections[i])}
+          </strong>
+          <strong>${latest} / 100</strong>
+        </div>
+
+        ${state.language!=="ko"?
+          `<div class="translation">
+            ${esc(lang.sections[i])}
+          </div>`:""}
+
+        <div class="progress-track">
+          <div class="progress-fill"
+            style="width:${latest}%;
+            background:${latest>=90?"#2563eb":"#eab308"}">
+          </div>
+        </div>
+
+        <div class="translation">
+          ${esc(lang.firstScore)}: ${first}
+          &nbsp;→&nbsp;
+          ${esc(lang.latestScore)}: ${latest}
+        </div>
+      </div>`;
+    }).join("")}
+
+    <div class="instruction">
+      <strong>📖 ${esc(lang.review)}</strong>
+
+      ${weak.length?
+        `<div style="margin-top:10px">
+          ${weak.map(i=>`
+            <div>
+              • ${esc(LANG.ko.sections[i])}
+              ${state.language!=="ko"?
+                " / "+esc(lang.sections[i]):""}
+            </div>
+          `).join("")}
+        </div>`:
+        `<div>${esc(lang.perfect)}</div>`
+      }
+    </div>
+
+    <div class="score-box">
+      <div style="font-size:35px">📸</div>
+      <strong>
+        ${esc(LANG.ko.screenshot)}
+      </strong>
+
+      ${state.language!=="ko"?
+        `<div class="translation">
+          ${esc(lang.screenshot)}
+        </div>`:""}
+    </div>
+
+    <div class="translation"
+      style="text-align:center;margin:18px 0">
+      ${new Date().toLocaleDateString("ko-KR")}
+    </div>
+
+    <div class="actions">
+      <a class="btn"
+        style="text-decoration:none"
+        href="index.html">
+        ⌂ HOME
+      </a>
+
+      <button class="btn btn-secondary"
+        onclick="window.print()">
+        Print / PDF
+      </button>
+    </div>`;
+}
+
+/* =========================================
+   14. 데이터 검증 및 최초 실행
+========================================= */
+
+function validateQuestions(){
+  if(QUESTIONS.length!==9){
+    console.error("영역 수 오류");
+  }
+
+  QUESTIONS.forEach((section,s)=>{
+    if(section.length!==10){
+      console.error("문항 수 오류:",s);
+    }
+
+    section.forEach((q,i)=>{
+      if(q.options){
+        if(q.options.length!==4){
+          console.error("선택지 수 오류:",s,i);
+        }
+        if(!q.options.includes(q.answer)){
+          console.error("정답 누락:",s,i);
+        }
+        if(new Set(q.options).size!==q.options.length){
+          console.error("중복 선택지:",s,i);
+        }
+      }
+
+      if(q.type==="decomposition"){
+        if(combineHangul(...q.answer)!==q.display){
+          console.error("자모 분해 오류:",s,i);
+        }
+      }
+    });
+  });
+}
+
+validateQuestions();
+render();
+
+</script>
+</body>
+</html>
